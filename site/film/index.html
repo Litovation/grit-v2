@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GRIT 2026-27 · Season 1 Finale · Intro film</title>
+<meta name="viewport" content="width=1920">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/brand.css">
+<style>
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  body.fit { display: grid; place-items: center; height: 100vh; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--dark); color: var(--cream); font-family: var(--body); transform-origin: 0 0; }
+  #gl { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; }
+  .layer { position: absolute; inset: 0; pointer-events: none; }
+  .blk { position: absolute; will-change: transform, opacity; opacity: 0; }
+  .mask { display: block; clip-path: inset(-4% -8% -44% -4%); }
+  .scrim.light::before { background: radial-gradient(closest-side, rgba(255,254,247,.85), rgba(255,254,247,.55) 55%, rgba(255,254,247,0)); }
+  .scrim::before { content: ''; position: absolute; z-index: -1; inset: -260px -420px -220px -320px; background: radial-gradient(closest-side, rgba(30,4,4,.82), rgba(30,4,4,.5) 55%, rgba(30,4,4,0)); }
+  .mask > .ln { display: block; will-change: transform; transform: translateY(160%); }
+  .num { font-variant-numeric: tabular-nums; }
+  .head { font-family: var(--head); font-weight: 700; letter-spacing: -.035em; line-height: .86; }
+  .jp { font-family: var(--jp); font-weight: 700; }
+  .eyebrow { font: 700 22px/1 var(--body); letter-spacing: .22em; text-transform: uppercase; }
+
+  /* ---- intro ---- */
+  #intro { background: var(--dark); }
+  #presents { left: 0; right: 0; top: 486px; display: flex; flex-direction: column; align-items: center; gap: 26px; }
+  #presents .shield svg { height: 64px; width: auto; display: block; color: var(--cream); }
+  #presents .eyebrow { color: rgba(255,254,247,.72); }
+  #sun { position: absolute; left: 960px; top: 520px; width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%; background: var(--red); transform: scale(0); will-change: transform; }
+  #logo { position: absolute; left: 960px; top: 520px; width: 860px; height: 282px; margin: -141px 0 0 -430px; }
+  #logo svg { width: 100%; height: 100%; display: block; }
+  #logo .sweep { position: absolute; top: -40px; bottom: -40px; width: 70px; left: 0; background: var(--yellow); transform: skewX(-23deg); opacity: 0; }
+  #intro-sub { left: 0; right: 0; top: 842px; display: flex; flex-direction: column; align-items: center; gap: 26px; }
+  #intro-sub .eyebrow { font-size: 26px; letter-spacing: .34em; }
+  #intro-year { left: 0; right: 0; top: 168px; text-align: center; }
+  #intro-year .eyebrow { color: var(--yellow); letter-spacing: .5em; }
+  .chip-lg { font-size: 22px !important; }
+
+  #win { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+
+  /* ---- persistent frame ---- */
+  #frame { color: var(--cream); }
+  #frame .tl { position: absolute; left: 72px; top: 60px; font-size: 30px; }
+  #frame .tr { position: absolute; right: 72px; top: 56px; }
+  #frame .rail { position: absolute; left: 72px; right: 72px; bottom: 54px; display: flex; gap: 18px; align-items: flex-end; }
+  #frame .ch { flex: 1; font: 700 16px/1 var(--body); letter-spacing: .18em; text-transform: uppercase; opacity: .5; }
+  #frame .ch .bar { height: 3px; margin-top: 14px; background: currentColor; opacity: .3; position: relative; }
+  #frame .ch .bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--yellow); width: 0; }
+  #frame .ch.on { opacity: 1; }
+  #frame .tele { position: absolute; right: 72px; bottom: 96px; text-align: right; font: 500 18px/1.5 var(--body); letter-spacing: .12em; opacity: .75; }
+
+  /* ---- Japan ---- */
+  #b-next { left: 96px; bottom: 170px; }
+  #b-next .row { display: flex; align-items: flex-end; gap: 34px; }
+  #b-next .big { font-size: 330px; }
+  #b-next .jp { font-size: 150px; color: var(--red); writing-mode: vertical-rl; line-height: 1; margin-bottom: 8px; text-shadow: 0 0 40px rgba(30,4,4,.5); }
+  #b-next .sub { font: 500 34px/1.3 var(--body); margin-top: 22px; color: rgba(255,254,247,.86); }
+  #b-next .chip-row { margin-bottom: 26px; }
+
+  #labels .lab { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 10px; font: 700 17px/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--cream); opacity: 0; white-space: nowrap; will-change: transform, opacity; }
+  #labels .lab.left { flex-direction: row-reverse; }
+  #labels .lab .tick { width: 54px; height: 2px; background: rgba(255,254,247,.65); }
+  #labels .lab .jp { font-size: 20px; letter-spacing: 0; color: var(--yellow); }
+  #labels .lab.main { font-size: 22px; }
+  #labels .lab.main .tick { background: var(--red); width: 80px; }
+
+  #b-info { right: 96px; bottom: 170px; width: 540px; font-size: 20px; }
+  #b-info .g-card-body { padding: 26px 28px 28px; }
+  #b-info h3 { margin: 0 0 22px; font: 700 40px/1.02 var(--head); letter-spacing: -.02em; }
+  #b-info .stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--dark); border-bottom: 2px solid var(--dark); }
+  #b-info .stats > div { padding: 16px 0 14px; }
+  #b-info .stats > div + div { border-left: 2px solid var(--dark); padding-left: 16px; }
+  #b-info .stats b { display: block; font: 700 38px/1 var(--head); letter-spacing: -.02em; }
+  #b-info .stats span { font: 700 13px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--grey); }
+  #b-info .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; font-size: 18px; }
+  #b-info .tags .g-chip { font-size: 14px; }
+
+  #b-seats { left: 96px; bottom: 190px; }
+  #b-seats .big { font-size: 168px; }
+  #b-seats .y { color: var(--yellow); }
+  #b-seats .sub { font: 500 30px/1.35 var(--body); margin-top: 28px; color: rgba(255,254,247,.86); }
+
+  #b-konjo { left: 0; right: 0; top: 330px; text-align: center; color: var(--cream); }
+  #b-konjo .jp { font-size: 300px; line-height: 1; letter-spacing: .04em; }
+  #b-konjo .eyebrow { margin-top: 34px; font-size: 26px; letter-spacing: .3em; }
+
+  /* ---- Fuji ---- */
+  #b-climb { left: 96px; top: 210px; }
+  #b-climb .big { font-size: 150px; }
+  #b-climb .chip-row { margin-bottom: 30px; }
+  #b-alt { right: 96px; top: 200px; text-align: right; }
+  #b-alt .val { font: 700 200px/.85 var(--head); letter-spacing: -.04em; }
+  #b-alt .val small { font-size: 70px; letter-spacing: 0; margin-left: 12px; color: var(--yellow); }
+  #b-alt .lbl { margin-top: 18px; font: 700 20px/1 var(--body); letter-spacing: .2em; text-transform: uppercase; opacity: .8; }
+  #b-alt .lbl .jp { letter-spacing: .1em; color: var(--red); }
+  #b-alt .meter { margin: 26px 0 0 auto; width: 520px; height: 10px; border: 2px solid var(--cream); border-radius: 99px; position: relative; overflow: hidden; }
+  #b-alt .meter i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--yellow); }
+
+  #b-stats { left: 96px; right: 96px; bottom: 150px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; opacity: 1; }
+  #b-stats .g-card { opacity: 0; will-change: transform, opacity; }
+  #b-stats .g-card-body { padding: 20px 22px 22px; }
+  #b-stats b { display: block; font: 700 76px/.95 var(--head); letter-spacing: -.035em; }
+  #b-stats span { display: block; margin-top: 10px; font: 500 22px/1.2 var(--body); color: var(--grey); }
+
+  /* ---- Flight ---- */
+  #b-board { left: 96px; top: 190px; color: var(--dark); }
+  #b-board .count { font: 700 230px/.84 var(--head); letter-spacing: -.045em; }
+  #b-board .count small { font-size: 60px; letter-spacing: -.01em; color: var(--red); margin-left: 10px; }
+  #b-board .big { font-size: 84px; margin-top: 20px; }
+  #b-board .chip-row { margin-bottom: 30px; }
+
+  #b-gates { left: 96px; right: 96px; bottom: 150px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; opacity: 1; }
+  #b-gates .g-card { opacity: 0; will-change: transform, opacity; }
+  #b-gates .g-card-head { font-size: 16px; padding: 14px 20px; }
+  #b-gates .g-card-body { display: flex; align-items: baseline; gap: 22px; padding: 18px 22px 22px; }
+  #b-gates b { font: 700 110px/.86 var(--head); letter-spacing: -.045em; }
+  #b-gates span { font: 700 30px/1.1 var(--head); letter-spacing: -.01em; }
+  #b-freeze { right: 96px; top: 200px; }
+
+  /* ---- end card ---- */
+  #end { background: var(--cream); color: var(--dark); opacity: 0; }
+  #end-logo { position: absolute; left: 960px; top: 396px; width: 640px; height: 210px; margin: -105px 0 0 -320px; }
+  #end-logo svg { width: 100%; height: 100%; display: block; }
+  #end-line { left: 0; right: 0; top: 560px; text-align: center; }
+  #end-line .big { font-size: 112px; }
+  #end-line .sub { font: 500 34px/1.3 var(--body); color: var(--grey); margin-top: 22px; }
+  #end-foot { left: 96px; right: 96px; bottom: 64px; display: flex; align-items: flex-end; justify-content: space-between; color: var(--dark); }
+  #end-foot .g-lockup { font-size: 34px; }
+  #end-foot .url { font: 700 30px/1 var(--head); letter-spacing: -.01em; }
+  #end-foot .fine { position: absolute; left: 0; right: 0; bottom: -40px; text-align: center; font: 400 14px/1.4 var(--body); color: var(--grey); }
+  #end .g-grain { opacity: .05; }
+</style>
+<script type="importmap">{ "imports": { "three": "../vendor/three.module.js" } }</script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" width="1920" height="1080"></canvas>
+  <div class="layer" id="labels"></div>
+
+  <!-- Japan -->
+  <div class="blk scrim" id="b-next">
+    <div class="chip-row"><span class="g-chip ghost chip-lg">✈ Next stop · Season 1 finale</span></div>
+    <div class="row">
+      <span class="mask"><span class="ln head big">JAPAN</span></span>
+      <span class="mask"><span class="ln jp">日本</span></span>
+    </div>
+    <div class="sub mask"><span class="ln">June 2027. The leaderboard decides who flies.</span></div>
+  </div>
+
+  <div class="blk" id="b-info">
+    <div class="g-card">
+      <div class="g-card-head red"><span>Destination 01 · Japan</span><span class="jp" style="letter-spacing:.1em">日本</span></div>
+      <div class="g-card-body">
+        <h3>Harmonizing discipline with precision engineering.</h3>
+        <div class="stats">
+          <div><b class="num">123M</b><span>Population</span></div>
+          <div><b>Tokyo</b><span>Capital</span></div>
+          <div><b class="num">$4.28T</b><span>GDP</span></div>
+        </div>
+        <div class="tags"><span class="g-chip">Precision Robotics</span><span class="g-chip purple">Seismic Engineering</span><span class="g-chip red">Kaizen Manufacturing</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="blk scrim" id="b-seats">
+    <span class="mask"><span class="ln head big">150 seats.</span></span>
+    <span class="mask"><span class="ln head big y">Fully sponsored.</span></span>
+    <div class="sub mask"><span class="ln">Airfare, stay, meals and local transport. On NIAT.</span></div>
+  </div>
+
+  <div class="blk" id="b-konjo">
+    <div class="mask"><div class="ln jp">根性</div></div>
+    <div class="mask"><div class="ln eyebrow">konjō · the grit to keep climbing</div></div>
+  </div>
+
+  <!-- Fuji -->
+  <div class="blk" id="b-climb">
+    <div class="chip-row"><span class="g-chip chip-lg">02 · The climb</span></div>
+    <span class="mask"><span class="ln head big">Every attempt</span></span>
+    <span class="mask"><span class="ln head big">is altitude.</span></span>
+  </div>
+  <div class="blk" id="b-alt">
+    <div class="val num"><span id="alt-v">0</span><small>M</small></div>
+    <div class="lbl">Mt Fuji <span class="jp">富士山</span> · summit 3,776 m</div>
+    <div class="meter"><i id="alt-m"></i></div>
+  </div>
+  <div class="blk" id="b-stats">
+    <div class="g-card"><div class="g-card-head red"><span>Season 1</span><span>01</span></div><div class="g-card-body"><b class="num">5,100+</b><span>students competed</span></div></div>
+    <div class="g-card"><div class="g-card-head yellow"><span>Contests</span><span>02</span></div><div class="g-card-body"><b class="num">75,514</b><span>contest attempts</span></div></div>
+    <div class="g-card"><div class="g-card-head purple"><span>Persistence</span><span>03</span></div><div class="g-card-body"><b class="num">61,678</b><span>Try Agains</span></div></div>
+    <div class="g-card"><div class="g-card-head blue"><span>Gold</span><span>04</span></div><div class="g-card-body"><b class="num">1 in 20</b><span>attempts ends in Gold</span></div></div>
+  </div>
+
+  <!-- Flight -->
+  <div class="blk scrim light" id="b-board">
+    <div class="chip-row"><span class="g-chip red chip-lg">03 · Boarding</span></div>
+    <div class="count num"><span id="seat-v">0</span><small>/ 150 seats</small></div>
+    <span class="mask"><span class="ln head big">One formation. Three ways in.</span></span>
+  </div>
+  <div class="blk" id="b-freeze"><span class="g-chip chip-lg">⏱ Leaderboard freezes · 28 Feb 2027</span></div>
+  <div class="blk" id="b-gates">
+    <div class="g-card"><div class="g-card-head red"><span>Gate 01</span><span>Leaderboard</span></div><div class="g-card-body"><b class="num">90</b><span>Top the Qualiflyers board</span></div></div>
+    <div class="g-card"><div class="g-card-head yellow"><span>Gate 02</span><span>Achievement</span></div><div class="g-card-body"><b class="num">45</b><span>Direct Tickets</span></div></div>
+    <div class="g-card"><div class="g-card-head purple"><span>Gate 03</span><span>Wildcard</span></div><div class="g-card-body"><b class="num">15</b><span>Surprise Tickets</span></div></div>
+  </div>
+
+  <!-- persistent frame -->
+  <div class="layer" id="frame" style="opacity:0">
+    <div class="tl"><span class="g-lockup" id="lockup"></span></div>
+    <div class="tr"><span class="g-chip ghost" id="frame-chip">GRIT 2026–27 · Season 1 finale</span></div>
+    <div class="tele num" id="tele"></div>
+    <div class="rail">
+      <div class="ch" data-ch="0">01 · Descent<div class="bar"><i></i></div></div>
+      <div class="ch" data-ch="1">02 · The climb<div class="bar"><i></i></div></div>
+      <div class="ch" data-ch="2">03 · Boarding<div class="bar"><i></i></div></div>
+    </div>
+  </div>
+
+  <!-- airplane-window iris that opens from the red sun onto the sky -->
+  <svg id="win" viewBox="0 0 1920 1080" style="display:none">
+    <path id="win-fill" fill-rule="evenodd" fill="#D74247" d=""/>
+    <path id="win-rim" fill="none" stroke="#FFFEF7" stroke-width="10" d=""/>
+  </svg>
+
+  <!-- logo intro -->
+  <div class="layer" id="intro">
+    <div class="g-grain"></div>
+    <div class="blk" id="presents"><span class="shield" id="presents-shield"></span><span class="eyebrow">NIAT presents</span></div>
+    <div class="blk" id="intro-year" style="opacity:1"><div class="mask"><div class="ln eyebrow">2026 – 27</div></div></div>
+    <div id="sun"></div>
+    <div id="logo"><div class="sweep"></div></div>
+    <div class="blk" id="intro-sub" style="opacity:1">
+      <div class="mask"><div class="ln eyebrow">Global Readiness Immersion Trips</div></div>
+      <div class="mask"><div class="ln"><span class="g-chip chip-lg">✈ Season 1 · The finale</span></div></div>
+    </div>
+  </div>
+
+  <!-- end card -->
+  <div class="layer" id="end">
+    <div class="g-grain"></div>
+    <div id="end-logo"></div>
+    <div class="blk" id="end-line" style="opacity:1">
+      <div class="mask"><div class="ln head big">Prove your GRIT.</div></div>
+      <div class="mask"><div class="ln sub">Built for the ones who aim higher.</div></div>
+    </div>
+    <div class="blk" id="end-foot">
+      <span class="g-lockup" id="end-lockup"></span>
+      <span class="url">grit.niatindia.com</span>
+      <span class="g-chip chip-lg">Season 2 · coming soon</span>
+      <div class="fine">Travel destinations are indicative and subject to change based on international travel conditions, visa regulations and operational feasibility.</div>
+    </div>
+  </div>
+</div>
+<script type="module" src="./film.js"></script>
+</body>
+</html>

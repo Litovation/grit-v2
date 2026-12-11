@@ -1,0 +1,22 @@
+@font-face{font-family:'Familjen Grotesk';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/familjen-grotesk-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Familjen Grotesk';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/familjen-grotesk-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Familjen Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/familjen-grotesk-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/dm-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/dm-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/dm-sans-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Noto Serif JP';font-style:normal;font-weight:700;font-display:block;src:url(../fonts/noto-serif-jp-91.woff2) format('woff2');unicode-range:U+5e4c}
+@font-face{font-family:'Noto Serif JP';font-style:normal;font-weight:700;font-display:block;src:url(../fonts/noto-serif-jp-92.woff2) format('woff2');unicode-range:U+642d}
+@font-face{font-family:'Noto Serif JP';font-style:normal;font-weight:700;font-display:block;src:url(../fonts/noto-serif-jp-95.woff2) format('woff2');unicode-range:U+6311}
+@font-face{font-family:'Noto Serif JP';font-style:normal;font-weight:700;font-display:block;src:url(../fonts/noto-serif-jp-99.woff2) format('woff2');unicode-range:U+5e2d}
+@font-face{font-family:'Noto Serif JP';font-style:normal;font-weight:700;font-display:block;src:url(../fonts/noto-serif-jp-101.woff2) format('woff2');unicode-range:U+672d}
+@font-face{font-family:'Noto Serif JP';font-style:normal;font-weight:700;font-display:block;src:url(../fonts/noto-serif-jp-107.woff2) format('woff2');unicode-range:U+5bcc,U+6839}
+@font-face{font-family:'Noto Serif JP';font-style:normal;font-weight:700;font-display:block;src:url(../fonts/noto-serif-jp-108.woff2) format('woff2');unicode-range:U+4e57,U+58eb,U+5ea7,U+962a}
+@font-face{font-family:'Noto Serif JP';font-style:normal;font-weight:700;font-display:block;src:url(../fonts/noto-serif-jp-109.woff2) format('woff2');unicode-range:U+6226}
+@font-face{font-family:'Noto Serif JP';font-style:normal;font-weight:700;font-display:block;src:url(../fonts/noto-serif-jp-110.woff2) format('woff2');unicode-range:U+5ca1,U+798f}
+@font-face{font-family:'Noto Serif JP';font-style:normal;font-weight:700;font-display:block;src:url(../fonts/noto-serif-jp-112.woff2) format('woff2');unicode-range:U+53e4}
+@font-face{font-family:'Noto Serif JP';font-style:normal;font-weight:700;font-display:block;src:url(../fonts/noto-serif-jp-113.woff2) format('woff2');unicode-range:U+4eac,U+5c4b}
+@font-face{font-family:'Noto Serif JP';font-style:normal;font-weight:700;font-display:block;src:url(../fonts/noto-serif-jp-114.woff2) format('woff2');unicode-range:U+5c71,U+6b21}
+@font-face{font-family:'Noto Serif JP';font-style:normal;font-weight:700;font-display:block;src:url(../fonts/noto-serif-jp-115.woff2) format('woff2');unicode-range:U+6027,U+6771,U+7684}
+@font-face{font-family:'Noto Serif JP';font-style:normal;font-weight:700;font-display:block;src:url(../fonts/noto-serif-jp-116.woff2) format('woff2');unicode-range:U+540d,U+5730,U+767a}
+@font-face{font-family:'Noto Serif JP';font-style:normal;font-weight:700;font-display:block;src:url(../fonts/noto-serif-jp-117.woff2) format('woff2');unicode-range:U+51fa,U+5927,U+672c,U+76ee}
+@font-face{font-family:'Noto Serif JP';font-style:normal;font-weight:700;font-display:block;src:url(../fonts/noto-serif-jp-118.woff2) format('woff2');unicode-range:U+65e5}

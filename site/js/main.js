@@ -22,6 +22,11 @@ const HOF = ['Team Webaura', 'Rockerz', 'Versa', 'Edicot', 'Gutha Sonika Chowdar
 const mqItems = ['✈ GRIT 2026–27 · Hall of Fame', '28 tickets won so far', ...HOF];
 $('#mq').innerHTML = [...mqItems, ...mqItems].map((n) => `<span><i></i>${n}</span>`).join('');
 
+// seats already claimed out of 150 (the figure on the current site; connect to the finale tickets feed before launch)
+const SEATS_CLAIMED = 28;
+$$('[data-claimed]').forEach((n) => { n.textContent = SEATS_CLAIMED; });
+$$('[data-open]').forEach((n) => { n.textContent = 150 - SEATS_CLAIMED; });
+
 // leaderboard freeze countdown (days)
 const freezeAt = new Date('2027-02-28T23:59:59+05:30');
 const days = Math.max(0, Math.ceil((freezeAt - Date.now()) / 864e5));
@@ -144,7 +149,7 @@ function buildLoader() {
     svg.style.clipPath = `polygon(0 0, ${wipe.x + 12}% 0, ${wipe.x}% 100%, 0 100%)`;
     sweep.style.left = `${wipe.x + 2}%`;
   };
-  tl.fromTo(lines, { yPercent: 160 }, { yPercent: 0, duration: 1, ease: 'expo.out', stagger: 0.62 }, 0.15)
+  tl.fromTo(lines, { y: 0, yPercent: 160 }, { yPercent: 0, duration: 1, ease: 'expo.out', stagger: 0.62 }, 0.15)
     .to(lines.slice(0, 2), { opacity: 0.35, duration: 0.4, stagger: 0.62 }, 0.8)
     .to('#ld-pct', { textContent: 100, duration: 2.4, snap: { textContent: 1 }, ease: 'power1.inOut' }, 0)
     .to(lines, { yPercent: -120, duration: 0.55, ease: 'power3.in', stagger: 0.05 }, 2.55)
@@ -154,7 +159,7 @@ function buildLoader() {
     .to(wipe, { x: 130, duration: 0.9, ease: 'power3.inOut', onUpdate: setWipe }, 3.25)
     .set(sweep, { opacity: 0 }, 4.15)
     .fromTo('#ld-logo', { scale: 1.06 }, { scale: 1, duration: 2, ease: 'power2.out' }, 3.25)
-    .fromTo('.ld-sub .ln', { yPercent: 160 }, { yPercent: 0, duration: 0.9, ease: 'expo.out' }, 3.8)
+    .fromTo('.ld-sub .ln', { y: 0, yPercent: 160 }, { yPercent: 0, duration: 0.9, ease: 'expo.out' }, 3.8)
     .to(['#ld-logo', '.ld-sub'], { opacity: 0, scale: 1.3, duration: 0.5, ease: 'power3.in' }, 4.9)
     .to('#ld-sun', { scale: 5.5, duration: 0.6, ease: 'expo.in' }, 4.85)
     .add(() => { $('#loader').style.display = 'none'; $('#iris').style.display = 'block'; iris(0); }, 5.45)
@@ -170,6 +175,20 @@ async function boot() {
     lenis = new window.Lenis({ lerp: 0.085, wheelMultiplier: 0.9, smoothWheel: true });
     lenis.stop();
   }
+  // phone menu
+  const nav = $('#nav'), menu = $('#menu');
+  const setMenu = (o) => { nav.classList.toggle('open', o); menu.setAttribute('aria-expanded', String(o)); menu.textContent = o ? 'Close' : 'Menu'; };
+  menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  $$('#nav-links a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+
+  // in-page links (nav, buttons) glide to their section
+  $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+    const el = document.querySelector(a.getAttribute('href'));
+    if (!el) return;
+    e.preventDefault();
+    if (lenis) lenis.scrollTo(el, { offset: -100, duration: 1.6 });
+    else el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+  }));
   const tick = (time) => { lenis?.raf(time * 1000); frame(performance.now()); };
   gsap.ticker.add(tick);
   gsap.ticker.lagSmoothing(0);

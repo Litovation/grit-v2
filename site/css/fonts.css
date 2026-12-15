@@ -4,8 +4,6 @@
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/dm-sans-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/dm-sans-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/dm-sans-latin-700-normal.woff2) format('woff2')}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/jetbrains-mono-latin-700-normal.woff2) format('woff2')}
 @font-face{font-family:'Noto Serif JP';font-style:normal;font-weight:700;font-display:block;src:url(../fonts/noto-serif-jp-86.woff2) format('woff2');unicode-range:U+53f6}
 @font-face{font-family:'Noto Serif JP';font-style:normal;font-weight:700;font-display:block;src:url(../fonts/noto-serif-jp-91.woff2) format('woff2');unicode-range:U+5e4c}
 @font-face{font-family:'Noto Serif JP';font-style:normal;font-weight:700;font-display:block;src:url(../fonts/noto-serif-jp-92.woff2) format('woff2');unicode-range:U+642d}

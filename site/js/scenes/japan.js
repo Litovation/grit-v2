@@ -273,7 +273,10 @@ export function createJapan() {
 
   function resize(w, h) {
     camera.aspect = w / h;
-    camera.fov = w / h < 1 ? 55 : 40;
+    // portrait screens need a wider view to fit the whole archipelago
+    camera.fov = w / h < 1 ? 66 : 40;
+    // and the picture sits higher, so the map clears the card at the bottom of the screen
+    if (w / h < 1) camera.setViewOffset(w, h, 0, h * 0.14, w, h); else camera.clearViewOffset();
     camera.updateProjectionMatrix();
     dotsU.uScale.value = h * 0.9;
   }

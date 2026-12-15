@@ -35,12 +35,11 @@ ffmpeg -framerate 30 -i film/out/frames/f%05d.jpg -i film/out/score.wav -c:v lib
 
 ## Layout
 
-- `site/index.html`, `site/css/home.css`, `site/js/home.js`: the homepage (Japan theme, Season 1). Live numbers, ticket holders and student voices are set in the `GRIT` object at the top of `home.js`; the holders and voices sections stay hidden until they have entries
-- `site/story.html`: the earlier scroll-driven 3D story page
+- `site/index.html`: the homepage, a scroll-driven 3D story followed by ways to a seat, the campus league, key dates and FAQ. The seats-claimed count is `SEATS_CLAIMED` at the top of `site/js/main.js`
 - `site/js/story.js`: the shared timeline and scene compositing
 - `site/js/scenes/`: `japan.js`, `fuji.js`, `flight.js`, `clouds.js`
 - `site/js/core/pipeline.js`: render targets, transitions, pointer trail, final pass (aberration, grain, vignette)
-- `site/js/main.js`, `site/css/site.css`: the story page (Lenis smooth scroll, GSAP loader)
+- `site/js/main.js`, `site/css/site.css`: the site (Lenis smooth scroll, GSAP loader)
 - `site/film/`: the 1920×1080 film page with a deterministic `renderFrame(t)`
 - `tools/`: builders for the Japan map data and the kanji font subset
 

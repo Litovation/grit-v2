@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRIT 2026-27 | NIAT</title>
+<meta name="description" content="Global Readiness Immersion Trips Programme 2026-27. Our mission at NIAT is to make every one of you compete globally. GRIT is designed to push you to skill up, become stronger, and aim higher!">
+<meta property="og:title" content="GRIT 2026-27 | NIAT">
+<meta property="og:description" content="Built for the ones who aim higher">
+<meta name="theme-color" content="#1E0404">
+<link rel="icon" href="assets/grit-logo-tile.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/brand.css">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+</head>
+<body class="is-loading">
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="labels" class="fixed-layer" aria-hidden="true"></div>
+
+<!-- ============ nav (same lockup and pill as grit.niatindia.com) ============ -->
+<header class="nav" id="nav">
+  <a class="g-lockup" id="nav-lockup" href="https://www.grit.niatindia.com/" aria-label="NIAT / GRIT home"></a>
+  <nav class="links">
+    <a href="https://www.grit.niatindia.com/how-grit-works">How GRIT Works</a>
+    <a href="https://www.grit.niatindia.com/countries-pages/japan">Japan</a>
+    <a href="https://www.grit.niatindia.com/brand-kit">Resources</a>
+  </nav>
+  <a class="login" href="https://dashboard.grit.niatindia.com/">Login</a>
+</header>
+
+<!-- ============ story overlays (fixed, driven by scroll) ============ -->
+<div id="ov" class="fixed-layer">
+  <section class="ov" id="o-hero" data-t="-1,5.3">
+    <span class="g-chip ov-chip">✈ GRIT 2026–27 · Season 1 finale</span>
+    <h1 class="ov-h"><span class="mask"><span class="ln">Prove your</span></span><span class="mask"><span class="ln">GRIT.</span></span></h1>
+    <p class="ov-p mask"><span class="ln">Global Readiness Immersion Trips. Season 1 ends with one flight.</span></p>
+    <div class="cue mask"><span class="ln">Scroll to descend <i></i></span></div>
+  </section>
+
+  <section class="ov scrim" id="o-next" data-t="5.6,8.7">
+    <span class="g-chip ghost ov-chip">✈ Next stop · Season 1 finale</span>
+    <div class="row"><span class="mask"><span class="ln ov-xl">JAPAN</span></span><span class="mask"><span class="ln jp-v">日本</span></span></div>
+    <p class="ov-p mask"><span class="ln">June 2027. The leaderboard decides who flies.</span></p>
+  </section>
+
+  <section class="ov" id="o-info" data-t="10.6,14">
+    <div class="g-card">
+      <div class="g-card-head red"><span>Destination 01 · Japan</span><span class="jp">日本</span></div>
+      <div class="g-card-body">
+        <h3>Harmonizing discipline with precision engineering.</h3>
+        <div class="stats">
+          <div><b>123M</b><span>Population</span></div>
+          <div><b>Tokyo</b><span>Capital</span></div>
+          <div><b>$4.28T</b><span>GDP</span></div>
+        </div>
+        <div class="tags"><span class="g-chip">Precision Robotics</span><span class="g-chip purple">Seismic Engineering</span><span class="g-chip red">Kaizen Manufacturing</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ov scrim" id="o-seats" data-t="14,16.8">
+    <h2 class="ov-h"><span class="mask"><span class="ln">150 seats.</span></span><span class="mask"><span class="ln y">Fully sponsored.</span></span></h2>
+    <p class="ov-p mask"><span class="ln">Airfare, stay, meals and local transport. On NIAT.</span></p>
+  </section>
+
+  <section class="ov" id="o-konjo" data-t="16.95,18.4">
+    <div class="mask"><div class="ln jp-xl">根性</div></div>
+    <div class="mask"><div class="ln eyebrow">konjō · the grit to keep climbing</div></div>
+  </section>
+
+  <section class="ov scrim" id="o-climb" data-t="18.4,21.6">
+    <span class="g-chip ov-chip">02 · The climb</span>
+    <h2 class="ov-h"><span class="mask"><span class="ln">Every attempt</span></span><span class="mask"><span class="ln">is altitude.</span></span></h2>
+  </section>
+
+  <section class="ov" id="o-alt" data-t="18.4,25.7">
+    <div class="alt"><span id="alt-v">0</span><small>M</small></div>
+    <div class="lbl">Mt Fuji <span class="jp">富士山</span> · summit 3,776 m</div>
+    <div class="meter"><i id="alt-m"></i></div>
+  </section>
+
+  <section class="ov cards4" id="o-stats" data-t="21.6,25.6">
+    <div class="g-card"><div class="g-card-head red"><span>Season 1</span><span>01</span></div><div class="g-card-body"><b>5,100+</b><span>students competed</span></div></div>
+    <div class="g-card"><div class="g-card-head yellow"><span>Contests</span><span>02</span></div><div class="g-card-body"><b>75,514</b><span>contest attempts</span></div></div>
+    <div class="g-card"><div class="g-card-head purple"><span>Persistence</span><span>03</span></div><div class="g-card-body"><b>61,678</b><span>Try Agains</span></div></div>
+    <div class="g-card"><div class="g-card-head blue"><span>Gold</span><span>04</span></div><div class="g-card-body"><b>1 in 20</b><span>attempts ends in Gold</span></div></div>
+  </section>
+
+  <section class="ov scrim light ink" id="o-board" data-t="26.8,34.4">
+    <span class="g-chip red ov-chip">03 · Boarding</span>
+    <div class="count"><span id="seat-v">0</span><small>/ 150 seats</small></div>
+    <h2 class="ov-h sm"><span class="mask"><span class="ln">One formation. Three ways in.</span></span></h2>
+  </section>
+  <section class="ov ink" id="o-freeze" data-t="30,34.4"><span class="g-chip">⏱ Leaderboard freezes · 28 Feb 2027</span></section>
+  <section class="ov cards3" id="o-gates" data-t="29.6,34.4">
+    <div class="g-card"><div class="g-card-head red"><span>Gate 01</span><span>Leaderboard</span></div><div class="g-card-body"><b>90</b><span>Top the Qualiflyers board</span></div></div>
+    <div class="g-card"><div class="g-card-head yellow"><span>Gate 02</span><span>Achievement</span></div><div class="g-card-body"><b>45</b><span>Direct Tickets</span></div></div>
+    <div class="g-card"><div class="g-card-head purple"><span>Gate 03</span><span>Wildcard</span></div><div class="g-card-body"><b>15</b><span>Surprise Tickets</span></div></div>
+  </section>
+</div>
+
+<!-- ============ chapter rail ============ -->
+<div id="rail" class="fixed-layer">
+  <div class="tele" id="tele"></div>
+  <div class="chs">
+    <div class="ch">01 · Descent<div class="bar"><i></i></div></div>
+    <div class="ch">02 · The climb<div class="bar"><i></i></div></div>
+    <div class="ch">03 · Boarding<div class="bar"><i></i></div></div>
+  </div>
+</div>
+
+<main>
+  <div id="story" aria-label="The Season 1 story: Japan, the climb, 150 seats"></div>
+
+  <!-- ============ finale ============ -->
+  <section id="finale">
+    <div class="g-grain"></div>
+    <div class="wrap">
+      <div class="fin-head">
+        <div class="fin-logo" id="fin-logo"></div>
+        <h2>Prove your GRIT.</h2>
+        <p class="lead">Built for the ones who aim higher.</p>
+        <div class="ctas">
+          <a class="g-btn" href="https://dashboard.grit.niatindia.com/">Login to the dashboard →</a>
+          <a class="g-btn light" href="https://www.grit.niatindia.com/how-grit-works">How GRIT works</a>
+        </div>
+        <div class="freeze"><span class="g-chip">⏱ Leaderboard freezes in <b id="cd">–</b></span></div>
+      </div>
+
+      <div class="fin-grid">
+        <article class="g-card"><div class="g-card-head red"><span>Who can compete</span><span>01</span></div>
+          <div class="g-card-body"><p>NIAT batches <b>2023, 2024 and 2025</b>.</p><p><b>75% attendance</b>, counted from 15 Feb 2026.</p></div></article>
+        <article class="g-card"><div class="g-card-head yellow"><span>What NIAT covers</span><span>02</span></div>
+          <div class="g-card-body"><ul class="ticks"><li>Airfare</li><li>Stay</li><li>Meals</li><li>Local transport</li></ul><p class="muted">You arrange your passport, visa fees and personal expenses.</p></div></article>
+        <article class="g-card"><div class="g-card-head purple"><span>Key dates</span><span>03</span></div>
+          <div class="g-card-body"><dl><dt>28 Feb 2027</dt><dd>Leaderboard freezes</dd><dt>May–Jul 2027</dt><dd>Travel window (tentative)</dd><dt>June 2027</dt><dd>Season 1 finale · Japan</dd></dl></div></article>
+      </div>
+    </div>
+
+    <div class="marquee" aria-label="GRIT 2026-27 Hall of Fame">
+      <div class="mq-track" id="mq"></div>
+    </div>
+
+    <footer class="wrap foot">
+      <span class="g-lockup" id="foot-lockup"></span>
+      <a class="ig" href="https://www.instagram.com/niat.grit/">Instagram · @niat.grit</a>
+      <span class="g-chip">Season 2 · coming soon</span>
+      <p class="fine">Travel destinations are indicative and subject to change based on international travel conditions, visa regulations, and operational feasibility. NIAT reserves the right to adjust destinations to ensure student safety.</p>
+    </footer>
+  </section>
+</main>
+
+<!-- ============ loader: text first, then the logo, then the window opens ============ -->
+<div id="loader">
+  <div class="g-grain"></div>
+  <div class="ld-lines">
+    <div class="mask"><div class="ln">5,100+ students competed.</div></div>
+    <div class="mask"><div class="ln">150 seats.</div></div>
+    <div class="mask"><div class="ln y">One destination.</div></div>
+  </div>
+  <div id="ld-sun"></div>
+  <div id="ld-logo"><div class="sweep"></div></div>
+  <div class="ld-sub mask"><div class="ln eyebrow">Global Readiness Immersion Trips</div></div>
+  <div class="ld-meta"><span class="g-lockup" id="ld-lockup"></span><span id="ld-pct">00</span></div>
+  <button class="ld-skip" id="ld-skip" type="button">Skip</button>
+</div>
+<svg id="iris" aria-hidden="true"><path id="iris-fill" fill-rule="evenodd" fill="#D74247"/><path id="iris-rim" fill="none" stroke="#FFFEF7"/></svg>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

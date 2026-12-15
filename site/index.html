@@ -1,175 +1,354 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GRIT 2026-27 | NIAT</title>
-<meta name="description" content="Global Readiness Immersion Trips Programme 2026-27. Our mission at NIAT is to make every one of you compete globally. GRIT is designed to push you to skill up, become stronger, and aim higher!">
-<meta property="og:title" content="GRIT 2026-27 | NIAT">
-<meta property="og:description" content="Built for the ones who aim higher">
-<meta name="theme-color" content="#1E0404">
-<link rel="icon" href="assets/grit-logo-tile.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GRIT by NIAT · The Next Stop: Japan</title>
+<meta name="description" content="150 NIATians. One flight. June 2027. GRIT Season 1's finale is locked, and every seat is earned on merit.">
+<meta name="theme-color" content="#BC002D">
+<link rel="preload" href="fonts/familjen-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/brand.css">
-<link rel="stylesheet" href="css/site.css">
-<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
-<script src="vendor/gsap.min.js" defer></script>
-<script src="vendor/ScrollTrigger.min.js" defer></script>
-<script src="vendor/lenis.min.js" defer></script>
+<link rel="stylesheet" href="css/home.css">
 </head>
-<body class="is-loading">
-<canvas id="gl" aria-hidden="true"></canvas>
-<div id="labels" class="fixed-layer" aria-hidden="true"></div>
+<body>
 
-<!-- ============ nav (same lockup and pill as grit.niatindia.com) ============ -->
-<header class="nav" id="nav">
-  <a class="g-lockup" id="nav-lockup" href="https://www.grit.niatindia.com/" aria-label="NIAT / GRIT home"></a>
-  <nav class="links">
-    <a href="https://www.grit.niatindia.com/how-grit-works">How GRIT Works</a>
-    <a href="https://www.grit.niatindia.com/countries-pages/japan">Japan</a>
-    <a href="https://www.grit.niatindia.com/brand-kit">Resources</a>
-  </nav>
-  <a class="login" href="https://dashboard.grit.niatindia.com/">Login</a>
+<div class="banner" id="s2-banner"><div class="wrap"><span class="tag m">ANNOUNCEMENT</span><b>Season 2 is coming soon.</b><span class="sub">Stay tuned for the big reveal.</span></div></div>
+
+<header class="top" id="hdr">
+<nav class="wrap" aria-label="Main">
+<a href="#top" class="logo"><span class="mark jp" aria-hidden="true">日</span><span class="word h">GRIT</span><span class="by m">by NIAT</span></a>
+<button class="navtoggle" type="button" aria-expanded="false" aria-controls="navlinks"><span></span><b class="sr">Menu</b></button>
+<div class="navlinks" id="navlinks">
+<a href="#japan">Japan 2027</a>
+<a href="#ways">Ways to a seat</a>
+<a href="#voices" data-voices-link hidden>Voices</a>
+<a href="#season1">Season 1 so far</a>
+<a href="#faq">FAQ</a>
+<a href="https://dashboard.grit.niatindia.com/" class="login">Login</a>
+</div>
+</nav>
 </header>
 
-<!-- ============ story overlays (fixed, driven by scroll) ============ -->
-<div id="ov" class="fixed-layer">
-  <section class="ov" id="o-hero" data-t="-1,5.3">
-    <span class="g-chip ov-chip">✈ GRIT 2026–27 · Season 1 finale</span>
-    <h1 class="ov-h"><span class="mask"><span class="ln">Prove your</span></span><span class="mask"><span class="ln">GRIT.</span></span></h1>
-    <p class="ov-p mask"><span class="ln">Global Readiness Immersion Trips. Season 1 ends with one flight.</span></p>
-    <div class="cue mask"><span class="ln">Scroll to descend <i></i></span></div>
-  </section>
-
-  <section class="ov scrim" id="o-next" data-t="5.6,8.7">
-    <span class="g-chip ghost ov-chip">✈ Next stop · Season 1 finale</span>
-    <div class="row"><span class="mask"><span class="ln ov-xl">JAPAN</span></span><span class="mask"><span class="ln jp-v">日本</span></span></div>
-    <p class="ov-p mask"><span class="ln">June 2027. The leaderboard decides who flies.</span></p>
-  </section>
-
-  <section class="ov" id="o-info" data-t="10.6,14">
-    <div class="g-card">
-      <div class="g-card-head red"><span>Destination 01 · Japan</span><span class="jp">日本</span></div>
-      <div class="g-card-body">
-        <h3>Harmonizing discipline with precision engineering.</h3>
-        <div class="stats">
-          <div><b>123M</b><span>Population</span></div>
-          <div><b>Tokyo</b><span>Capital</span></div>
-          <div><b>$4.28T</b><span>GDP</span></div>
-        </div>
-        <div class="tags"><span class="g-chip">Precision Robotics</span><span class="g-chip purple">Seismic Engineering</span><span class="g-chip red">Kaizen Manufacturing</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="ov scrim" id="o-seats" data-t="14,16.8">
-    <h2 class="ov-h"><span class="mask"><span class="ln">150 seats.</span></span><span class="mask"><span class="ln y">Fully sponsored.</span></span></h2>
-    <p class="ov-p mask"><span class="ln">Airfare, stay, meals and local transport. On NIAT.</span></p>
-  </section>
-
-  <section class="ov" id="o-konjo" data-t="16.95,18.4">
-    <div class="mask"><div class="ln jp-xl">根性</div></div>
-    <div class="mask"><div class="ln eyebrow">konjō · the grit to keep climbing</div></div>
-  </section>
-
-  <section class="ov scrim" id="o-climb" data-t="18.4,21.6">
-    <span class="g-chip ov-chip">02 · The climb</span>
-    <h2 class="ov-h"><span class="mask"><span class="ln">Every attempt</span></span><span class="mask"><span class="ln">is altitude.</span></span></h2>
-  </section>
-
-  <section class="ov" id="o-alt" data-t="18.4,25.7">
-    <div class="alt"><span id="alt-v">0</span><small>M</small></div>
-    <div class="lbl">Mt Fuji <span class="jp">富士山</span> · summit 3,776 m</div>
-    <div class="meter"><i id="alt-m"></i></div>
-  </section>
-
-  <section class="ov cards4" id="o-stats" data-t="21.6,25.6">
-    <div class="g-card"><div class="g-card-head red"><span>Season 1</span><span>01</span></div><div class="g-card-body"><b>5,100+</b><span>students competed</span></div></div>
-    <div class="g-card"><div class="g-card-head yellow"><span>Contests</span><span>02</span></div><div class="g-card-body"><b>75,514</b><span>contest attempts</span></div></div>
-    <div class="g-card"><div class="g-card-head purple"><span>Persistence</span><span>03</span></div><div class="g-card-body"><b>61,678</b><span>Try Agains</span></div></div>
-    <div class="g-card"><div class="g-card-head blue"><span>Gold</span><span>04</span></div><div class="g-card-body"><b>1 in 20</b><span>attempts ends in Gold</span></div></div>
-  </section>
-
-  <section class="ov scrim light ink" id="o-board" data-t="26.8,34.4">
-    <span class="g-chip red ov-chip">03 · Boarding</span>
-    <div class="count"><span id="seat-v">0</span><small>/ 150 seats</small></div>
-    <h2 class="ov-h sm"><span class="mask"><span class="ln">One formation. Three ways in.</span></span></h2>
-  </section>
-  <section class="ov ink" id="o-freeze" data-t="30,34.4"><span class="g-chip">⏱ Leaderboard freezes · 28 Feb 2027</span></section>
-  <section class="ov cards3" id="o-gates" data-t="29.6,34.4">
-    <div class="g-card"><div class="g-card-head red"><span>Gate 01</span><span>Leaderboard</span></div><div class="g-card-body"><b>90</b><span>Top the Qualiflyers board</span></div></div>
-    <div class="g-card"><div class="g-card-head yellow"><span>Gate 02</span><span>Achievement</span></div><div class="g-card-body"><b>45</b><span>Direct Tickets</span></div></div>
-    <div class="g-card"><div class="g-card-head purple"><span>Gate 03</span><span>Wildcard</span></div><div class="g-card-body"><b>15</b><span>Surprise Tickets</span></div></div>
-  </section>
+<div class="ticker" aria-hidden="true">
+<div class="mq m">
+<span>SEASON 1 FINALE: JAPAN, JUNE 2027</span><span class="fl">✿</span><span class="jp">日本へ</span><span class="fl">✿</span><span>150 FULLY SPONSORED SEATS</span><span class="fl">✿</span><span>LEADERBOARD FREEZES 28 FEB 2027</span><span class="fl">✿</span><span>211 QUALIFLYERS AND COUNTING</span><span class="fl">✿</span>
+<span>SEASON 1 FINALE: JAPAN, JUNE 2027</span><span class="fl">✿</span><span class="jp">日本へ</span><span class="fl">✿</span><span>150 FULLY SPONSORED SEATS</span><span class="fl">✿</span><span>LEADERBOARD FREEZES 28 FEB 2027</span><span class="fl">✿</span><span>211 QUALIFLYERS AND COUNTING</span><span class="fl">✿</span>
 </div>
-
-<!-- ============ chapter rail ============ -->
-<div id="rail" class="fixed-layer">
-  <div class="tele" id="tele"></div>
-  <div class="chs">
-    <div class="ch">01 · Descent<div class="bar"><i></i></div></div>
-    <div class="ch">02 · The climb<div class="bar"><i></i></div></div>
-    <div class="ch">03 · Boarding<div class="bar"><i></i></div></div>
-  </div>
 </div>
 
 <main>
-  <div id="story" aria-label="The Season 1 story: Japan, the climb, 150 seats"></div>
+<section id="top" class="hero">
+<svg class="skyline" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path d="M0 300 L0 250 Q120 215 240 240 T480 235 T720 245 T960 230 T1200 240 T1440 225 L1440 300 Z" fill="#EFE3D3"/>
+<circle cx="1090" cy="150" r="112" fill="#BC002D"/>
+<path d="M850 300 L1040 120 Q1090 96 1140 120 L1330 300 Z" fill="#3B5B86"/>
+<path d="M1040 120 Q1090 96 1140 120 L1180 158 L1160 150 L1142 166 L1120 152 L1098 172 L1078 152 L1056 168 L1036 150 L1000 158 Z" fill="#FFFFFF"/>
+<path d="M58 146 Q150 134 242 146 L240 153 Q150 142 60 153 Z" fill="#1C1917"/>
+<path d="M64 153 Q150 143 236 153 L230 164 Q150 155 70 164 Z" fill="#BC002D"/>
+<rect x="84" y="182" width="132" height="10" fill="#BC002D"/>
+<rect x="98" y="160" width="14" height="140" fill="#BC002D"/>
+<rect x="188" y="160" width="14" height="140" fill="#BC002D"/>
+<rect x="146" y="162" width="8" height="20" fill="#BC002D"/>
+<rect x="96" y="286" width="18" height="14" fill="#1C1917"/>
+<rect x="186" y="286" width="18" height="14" fill="#1C1917"/>
+<rect x="310" y="262" width="40" height="38" fill="#6B3A2A"/>
+<polygon points="275,262 385,262 371,250 289,250" fill="#1C1917"/>
+<rect x="314" y="228" width="32" height="22" fill="#6B3A2A"/>
+<polygon points="282,228 378,228 364,216 296,216" fill="#1C1917"/>
+<rect x="316" y="196" width="28" height="20" fill="#6B3A2A"/>
+<polygon points="288,196 372,196 358,184 302,184" fill="#1C1917"/>
+<rect x="318" y="166" width="24" height="18" fill="#6B3A2A"/>
+<polygon points="294,166 366,166 352,154 308,154" fill="#1C1917"/>
+<rect x="320" y="138" width="20" height="16" fill="#6B3A2A"/>
+<polygon points="300,138 360,138 346,126 314,126" fill="#1C1917"/>
+<rect x="328" y="84" width="4" height="42" fill="#D4A72C"/>
+<rect x="324" y="96" width="12" height="3" fill="#D4A72C"/><rect x="324" y="104" width="12" height="3" fill="#D4A72C"/><rect x="324" y="112" width="12" height="3" fill="#D4A72C"/>
+<polygon points="470,300 610,300 596,250 484,250" fill="#9A948A"/>
+<rect x="490" y="222" width="100" height="28" fill="#FFFFFF"/>
+<polygon points="476,222 604,222 590,210 490,210" fill="#4E7D6A"/>
+<rect x="500" y="188" width="80" height="22" fill="#FFFFFF"/>
+<polygon points="488,188 592,188 578,176 502,176" fill="#4E7D6A"/>
+<rect x="510" y="158" width="60" height="18" fill="#FFFFFF"/>
+<polygon points="498,158 582,158 568,146 512,146" fill="#4E7D6A"/>
+<rect x="520" y="130" width="40" height="16" fill="#FFFFFF"/>
+<polygon points="508,130 572,130 556,114 524,114" fill="#4E7D6A"/>
+<circle cx="512" cy="114" r="3" fill="#D4A72C"/><circle cx="568" cy="114" r="3" fill="#D4A72C"/>
+<g fill="#1C1917"><rect x="502" y="231" width="8" height="8"/><rect x="522" y="231" width="8" height="8"/><rect x="550" y="231" width="8" height="8"/><rect x="570" y="231" width="8" height="8"/><rect x="516" y="195" width="8" height="8"/><rect x="556" y="195" width="8" height="8"/><rect x="536" y="164" width="8" height="7"/></g>
+<path d="M680 300 L712 120 L716 120 L694 300 Z M760 300 L728 120 L724 120 L746 300 Z M712 120 L718 60 L722 60 L728 120 Z" fill="#E8442E"/>
+<path d="M690 250 L750 250 M698 205 L742 205 M704 160 L736 160" stroke="#E8442E" stroke-width="3"/>
+<path d="M690 250 L742 205 M750 250 L698 205 M698 205 L736 160 M742 205 L704 160" stroke="#E8442E" stroke-width="1.5"/>
+<rect x="700" y="170" width="40" height="12" fill="#FFFFFF" stroke="#E8442E" stroke-width="2"/>
+<rect x="710" y="110" width="20" height="9" fill="#FFFFFF" stroke="#E8442E" stroke-width="2"/>
+<path d="M720 60 L720 38" stroke="#E8442E" stroke-width="2"/>
+<polygon points="788,300 812,300 803,40 797,40" fill="#B8C6D9"/>
+<rect x="789" y="146" width="22" height="10" rx="3" fill="#8FA3BF"/>
+<rect x="792" y="97" width="16" height="7" rx="3" fill="#8FA3BF"/>
+<path d="M800 40 L800 14" stroke="#8FA3BF" stroke-width="2"/>
+<rect x="0" y="300" width="1440" height="60" fill="#E9DCC9"/>
+<rect x="0" y="298" width="1440" height="3" fill="#1C1917"/>
+<g class="train">
+<path d="M1170 296 L1170 274 Q1172 266 1182 266 L1370 266 Q1418 266 1440 288 L1440 296 Z" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.5"/>
+<rect x="1170" y="286" width="270" height="4" fill="#1F3A5F"/>
+<g fill="#1F3A5F"><rect x="1186" y="272" width="12" height="7"/><rect x="1206" y="272" width="12" height="7"/><rect x="1226" y="272" width="12" height="7"/><rect x="1246" y="272" width="12" height="7"/><rect x="1266" y="272" width="12" height="7"/><rect x="1286" y="272" width="12" height="7"/><rect x="1306" y="272" width="12" height="7"/><rect x="1326" y="272" width="12" height="7"/><rect x="1346" y="272" width="12" height="7"/></g>
+<path d="M1384 270 Q1408 272 1420 282 L1396 282 Z" fill="#1F3A5F"/>
+</g>
+<path d="M0 40 Q60 30 120 60 T230 72" stroke="#5A3A2E" stroke-width="5" fill="none"/>
+<path d="M1440 30 Q1380 20 1330 48 T1220 62" stroke="#5A3A2E" stroke-width="5" fill="none"/>
+<g fill="#F7C6D0"><circle cx="34" cy="34" r="10"/><circle cx="66" cy="42" r="9"/><circle cx="98" cy="52" r="10"/><circle cx="130" cy="64" r="9"/><circle cx="162" cy="70" r="10"/><circle cx="196" cy="72" r="8"/><circle cx="226" cy="70" r="9"/><circle cx="1410" cy="26" r="10"/><circle cx="1376" cy="30" r="9"/><circle cx="1344" cy="42" r="10"/><circle cx="1310" cy="54" r="9"/><circle cx="1278" cy="58" r="10"/><circle cx="1246" cy="62" r="8"/></g>
+<g fill="#EE97AA"><circle cx="34" cy="34" r="3"/><circle cx="98" cy="52" r="3"/><circle cx="162" cy="70" r="3"/><circle cx="1410" cy="26" r="3"/><circle cx="1344" cy="42" r="3"/><circle cx="1278" cy="58" r="3"/></g>
+<g fill="#F7C6D0"><ellipse cx="260" cy="110" rx="5" ry="3"/><ellipse cx="420" cy="80" rx="4" ry="2.5"/><ellipse cx="610" cy="60" rx="5" ry="3"/><ellipse cx="880" cy="70" rx="4" ry="2.5"/><ellipse cx="960" cy="40" rx="5" ry="3"/><ellipse cx="1210" cy="110" rx="4" ry="2.5"/><ellipse cx="1370" cy="140" rx="5" ry="3"/></g>
+<g font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#5A524B" text-anchor="middle"><text x="150" y="326">FUSHIMI INARI</text><text x="330" y="326">KYOTO</text><text x="540" y="326">OSAKA CASTLE</text><text x="712" y="326">TOKYO TOWER</text><text x="808" y="344">SKYTREE</text><text x="1060" y="326">MT FUJI</text><text x="1310" y="326">SHINKANSEN</text></g>
+</svg>
+<div class="inner wrap">
+<div class="copy">
+<div class="kicker"><span class="stamp jp">日本へ</span><span class="m">GRIT SEASON 1 · FINALE LOCKED</span></div>
+<h1 class="h">The Next Stop: <span>Japan.</span></h1>
+<p class="lede">150 NIATians. One flight. June 2027. Season 1's finale is locked, and every seat is earned on merit.</p>
+<div class="ctas">
+<a href="#ways" class="btn btn-red">How to win a seat</a>
+<a href="#season1" class="btn btn-line">Season 1 so far</a>
+</div>
+<span class="freeze m">S1 leaderboard freezes 28 Feb 2027.</span>
+</div>
 
-  <!-- ============ finale ============ -->
-  <section id="finale">
-    <div class="g-grain"></div>
-    <div class="wrap">
-      <div class="fin-head">
-        <div class="fin-logo" id="fin-logo"></div>
-        <h2>Prove your GRIT.</h2>
-        <p class="lead">Built for the ones who aim higher.</p>
-        <div class="ctas">
-          <a class="g-btn" href="https://dashboard.grit.niatindia.com/">Login to the dashboard →</a>
-          <a class="g-btn light" href="https://www.grit.niatindia.com/how-grit-works">How GRIT works</a>
-        </div>
-        <div class="freeze"><span class="g-chip">⏱ Leaderboard freezes in <b id="cd">–</b></span></div>
-      </div>
+<div class="board" aria-label="Departures board">
+<div class="head"><span style="display:flex;align-items:center;gap:10px"><span class="jp">出発</span><span class="lbl m">DEPARTURES</span></span><span class="route m">HYD → JAPAN · JUN 2027</span></div>
+<div class="tiles" aria-label="Japan"><span class="tile">J</span><span class="tile">A</span><span class="tile">P</span><span class="tile">A</span><span class="tile">N</span></div>
+<div class="row th m"><span>GATE</span><span>WAY IN</span><span>SEATS</span><span>STATUS</span></div>
+<div class="row m"><span class="gate">G1</span><span>TOP THE BOARD</span><span class="n">90</span><span class="st">BOARDING</span></div>
+<div class="row m"><span class="gate">G2</span><span>DIRECT TICKET</span><span class="n">45</span><span class="st">BOARDING</span></div>
+<div class="row m"><span class="gate">G3</span><span>SURPRISE TICKET</span><span class="n">15</span><span class="st">BOARDING</span></div>
+<div class="countdown" id="countdown">
+<span class="lbl m">LEADERBOARD FREEZES IN</span>
+<div class="units" role="timer" aria-live="off">
+<div class="u"><div class="h" data-cd="d">00</div><div class="m">DAYS</div></div>
+<div class="u"><div class="h" data-cd="h">00</div><div class="m">HRS</div></div>
+<div class="u"><div class="h" data-cd="m">00</div><div class="m">MIN</div></div>
+<div class="u s"><div class="h" data-cd="s">00</div><div class="m">SEC</div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
 
-      <div class="fin-grid">
-        <article class="g-card"><div class="g-card-head red"><span>Who can compete</span><span>01</span></div>
-          <div class="g-card-body"><p>NIAT batches <b>2023, 2024 and 2025</b>.</p><p><b>75% attendance</b>, counted from 15 Feb 2026.</p></div></article>
-        <article class="g-card"><div class="g-card-head yellow"><span>What NIAT covers</span><span>02</span></div>
-          <div class="g-card-body"><ul class="ticks"><li>Airfare</li><li>Stay</li><li>Meals</li><li>Local transport</li></ul><p class="muted">You arrange your passport, visa fees and personal expenses.</p></div></article>
-        <article class="g-card"><div class="g-card-head purple"><span>Key dates</span><span>03</span></div>
-          <div class="g-card-body"><dl><dt>28 Feb 2027</dt><dd>Leaderboard freezes</dd><dt>May–Jul 2027</dt><dd>Travel window (tentative)</dd><dt>June 2027</dt><dd>Season 1 finale · Japan</dd></dl></div></article>
-      </div>
-    </div>
+<section class="stats" aria-label="Season 1 in numbers">
+<div class="wrap">
+<div><div class="h r">5,100+</div><div class="l">students competed in Season 1</div></div>
+<div><div class="h b">75,514</div><div class="l">contests attempted</div></div>
+<div><div class="h r">10,000+</div><div class="l">skill levels cleared</div></div>
+<div><div class="h b">211</div><div class="l">Qualiflyers with a Track Badge</div></div>
+</div>
+</section>
 
-    <div class="marquee" aria-label="GRIT 2026-27 Hall of Fame">
-      <div class="mq-track" id="mq"></div>
-    </div>
+<section id="japan" class="dest">
+<svg class="fuji" viewBox="0 0 600 300" aria-hidden="true"><circle cx="330" cy="120" r="90" fill="#F6E4E0"/><path d="M40 300 L250 90 Q300 66 350 90 L560 300 Z" fill="#F1E6D6"/><path d="M250 90 Q300 66 350 90 L392 132 L370 124 L350 140 L326 126 L302 146 L280 126 L258 142 L238 124 L208 132 Z" fill="#FBF6EE"/></svg>
+<div class="inner wrap">
+<div class="top">
+<div class="intro">
+<span class="eyebrow"><span class="jp">座席</span><span class="m">THE DESTINATION · THE SEATS</span></span>
+<h2 class="h h2">150 seats. Japan. June 2027.</h2>
+<p class="para">One plane, 150 NIATians, a fully sponsored trip into one of the world's great tech ecosystems. Seats are filling up right now.</p>
+</div>
+<div class="seatcount">
+<div><div class="h" data-claimed>0</div><div class="l">seats claimed</div></div>
+<div><div class="h open" data-open>150</div><div class="l">still open</div></div>
+</div>
+</div>
 
-    <footer class="wrap foot">
-      <span class="g-lockup" id="foot-lockup"></span>
-      <a class="ig" href="https://www.instagram.com/niat.grit/">Instagram · @niat.grit</a>
-      <span class="g-chip">Season 2 · coming soon</span>
-      <p class="fine">Travel destinations are indicative and subject to change based on international travel conditions, visa regulations, and operational feasibility. NIAT reserves the right to adjust destinations to ensure student safety.</p>
-    </footer>
-  </section>
+<div class="cabin">
+<div class="head">
+<div style="display:flex;flex-direction:column;gap:6px"><span class="m">CABIN MAP · GRIT S1 · 150 SEATS</span><span class="h">HYD → JAPAN</span></div>
+<span class="key"><span><i class="k1"></i>Claimed</span><span><i class="k2"></i>Open</span></span>
+</div>
+<div class="fit" id="planefit">
+<div class="plane" role="img" aria-label="Cabin map of 150 seats" id="plane">
+<svg width="1000" height="360" viewBox="0 0 1000 360" aria-hidden="true">
+<path d="M612 108 L468 14 Q452 8 440 14 L496 108 Z" fill="#E8EEF6" stroke="#0F2238" stroke-width="1.5"/>
+<path d="M612 252 L468 346 Q452 352 440 346 L496 252 Z" fill="#E8EEF6" stroke="#0F2238" stroke-width="1.5"/>
+<rect x="512" y="50" width="78" height="24" rx="12" fill="#D4A72C" stroke="#0F2238" stroke-width="1.5"/>
+<rect x="512" y="286" width="78" height="24" rx="12" fill="#D4A72C" stroke="#0F2238" stroke-width="1.5"/>
+<rect x="584" y="55" width="8" height="14" rx="3" fill="#0F2238"/>
+<rect x="584" y="291" width="8" height="14" rx="3" fill="#0F2238"/>
+<path d="M196 116 L122 40 Q112 34 102 40 L136 116 Z" fill="#E8EEF6" stroke="#0F2238" stroke-width="1.5"/>
+<path d="M196 244 L122 320 Q112 326 102 320 L136 244 Z" fill="#E8EEF6" stroke="#0F2238" stroke-width="1.5"/>
+<path d="M66 170 C110 140 160 105 236 105 L820 105 C898 105 952 140 966 180 C952 220 898 255 820 255 L236 255 C160 255 110 220 66 190 Q58 180 66 170 Z" fill="#FBF6EE" stroke="#0F2238" stroke-width="1.5"/>
+<path d="M60 177 L210 175 L210 185 L60 183 Z" fill="#BC002D"/>
+<circle cx="150" cy="180" r="9" fill="#BC002D"/>
+<path d="M914 158 Q944 180 914 202 L904 196 Q926 180 904 164 Z" fill="#1F3A5F"/>
+<g fill="#8DA4C8" id="windows"></g>
+</svg>
+<div class="seats"><div class="blk" data-block="0"></div><div class="blk" data-block="3"></div></div>
+</div>
+</div>
+</div>
+
+<div id="ways" class="ways">
+<div class="way g1"><span class="m">GATE 1</span><span class="num h">90</span><span class="t h">Top the Qualiflyers board</span><p>Earn a Track Badge, then out-Mile everyone. Final standings freeze on 28 Feb 2027.</p></div>
+<div class="way g2"><span class="m">GATE 2</span><span class="num h">45</span><span class="t h">Direct Ticket to Finale</span><p>Skip the queue with an outlier win: open source, ICPC, BRAVE, research, data science or content.</p></div>
+<div class="way g3"><span class="m">GATE 3</span><span class="num h">15</span><span class="t h">Surprise Tickets</span><p>Drawn through the season for students who keep showing up. Valid with a Track Badge earned by 31 Dec 2026.</p></div>
+</div>
+
+<div class="holders" id="tickets" hidden>
+<div class="head"><h3 class="h">Already holding a ticket to Japan</h3><a href="https://www.grit.niatindia.com/">See all ticket holders</a></div>
+<div class="grid" id="holders"></div>
+</div>
+</div>
+</section>
+
+<section id="dates" class="dates">
+<div class="inner wrap">
+<div class="intro">
+<span class="eyebrow"><span class="jp">日本へ</span><span class="m">KEY DATES · THE ROAD TO JAPAN</span></span>
+<h2 class="h h2">From here to Japan, in five steps.</h2>
+</div>
+<ol class="steps">
+<li class="step"><span class="m when">NOW</span><span class="h what">Earn a Track Badge</span><p>That makes you a Qualiflyer and puts you in the race. 211 students hold one so far.</p></li>
+<li class="step"><span class="m when">31 DEC 2026</span><span class="h what">Badge cut-off for Surprise Tickets</span><p>The 15 Surprise Tickets only go to students with a Track Badge earned by this date.</p></li>
+<li class="step hot"><span class="m when">28 FEB 2027</span><span class="h what">Leaderboard freezes</span><p>The 90 leaderboard seats are decided from the Qualiflyers standings on this day. Keep competing until then.</p></li>
+<li class="step"><span class="m when">AFTER THE SHORTLIST</span><span class="h what">Passport and visa</span><p>Your passport must be valid for at least a year. NIAT helps with every document. Your seat is confirmed once your visa is approved.</p></li>
+<li class="step"><span class="m when">JUNE 2027</span><span class="h what">Fly to Japan</span><p>150 NIATians, one flight. Airfare, stay, meals and local transport are on NIAT.</p></li>
+</ol>
+</div>
+</section>
+
+<section id="voices" class="voices" hidden>
+<svg class="petals" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#F7C6D0"><ellipse cx="80" cy="90" rx="9" ry="5" transform="rotate(30 80 90)"/><ellipse cx="300" cy="40" rx="7" ry="4" transform="rotate(-20 300 40)"/><ellipse cx="620" cy="70" rx="9" ry="5" transform="rotate(45 620 70)"/><ellipse cx="980" cy="50" rx="7" ry="4" transform="rotate(10 980 50)"/><ellipse cx="1260" cy="100" rx="9" ry="5" transform="rotate(-35 1260 100)"/><ellipse cx="1380" cy="520" rx="9" ry="5" transform="rotate(25 1380 520)"/><ellipse cx="160" cy="540" rx="7" ry="4" transform="rotate(-15 160 540)"/><ellipse cx="760" cy="560" rx="8" ry="4.5" transform="rotate(40 760 560)"/></g></svg>
+<div class="inner wrap">
+<div class="intro">
+<span class="eyebrow"><span class="jp">声</span><span class="m">VOICES FROM SEASON 1</span></span>
+<h2 class="h h2">How GRIT Season 1 impacted lives.</h2>
+<p class="para">NIATians on what one season of GRIT did for them.</p>
+</div>
+<a href="https://www.instagram.com/niat.grit/" class="btn btn-ink">Read all stories</a>
+</div>
+<div class="rows">
+<div class="mq slow" id="voices-1"></div>
+<div class="mq slow rev" id="voices-2"></div>
+</div>
+</section>
+
+<section id="pass" class="pass">
+<div class="inner wrap">
+<form id="passform" onsubmit="return false">
+<span class="jp">夢を叶えよう</span>
+<h2 class="h">Manifest it.</h2>
+<p class="para">Make your Japan boarding pass, post it, and tag the friend you're planning to fly with.</p>
+<label>Your name<input name="name" placeholder="Priya Sharma" maxlength="40" autocomplete="name"></label>
+<label>Campus<input name="campus" placeholder="NIAT - Chevella" maxlength="48"></label>
+<label>Track<select name="track"><option>AI Product Mastery</option><option>AI Systems Mastery</option><option>AI Models Mastery</option><option>AI Robotics Mastery</option></select></label>
+<div class="acts">
+<button type="button" class="btn btn-red" id="dl">Download for Instagram</button>
+<button type="button" class="btn ghost" id="li">Share on LinkedIn</button>
+</div>
+</form>
+<div class="stage">
+<div class="ticket" id="ticket">
+<div class="main">
+<div class="row1"><span class="h">GRIT</span><span class="badge m">BOARDING PASS · <span class="jp">搭乗券</span></span></div>
+<div><div class="k m">PASSENGER</div><div class="pn h" data-pass="name">YOUR NAME</div></div>
+<div class="grid">
+<div><div class="k m">FROM</div><div class="v" data-pass="campus">Your campus</div></div>
+<div><div class="k m">TO</div><div class="v to">JAPAN <span class="jp">日本</span></div></div>
+<div><div class="k m">TRACK</div><div class="v" data-pass="track">AI Product Mastery</div></div>
+<div><div class="k m">DEPARTS</div><div class="v">JUN 2027</div></div>
+</div>
+</div>
+<div class="stub">
+<span class="sun" aria-hidden="true"></span>
+<div><div class="k m" style="color:inherit">FLIGHT</div><div class="h">GRIT S1</div></div>
+<div><div class="k m" style="color:inherit">SEAT</div><div class="h sm">EARNED</div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+
+<section id="season1" class="s1">
+<div class="inner wrap">
+<div class="intro">
+<span class="eyebrow"><span class="jp">進行中</span><span class="m">GRIT SEASON 1 RECAP · LIVE TILL 28 FEB 2027</span></span>
+<h2 class="h h2">2026, recapped. <span>GRIT Season 1 so far.</span></h2>
+<p class="para">19 campuses. 10 months. 75,514 contest attempts. Here's who showed up, who levelled up, and who is chasing before the leaderboard freezes.</p>
+</div>
+<div class="bento">
+<div class="cell c-navy"><span class="m">NEVER GAVE UP</span><span class="h">61,678</span><p>Try Agains so far, and they kept coming back</p></div>
+<div class="cell c-gold"><span class="m">THE BAR</span><span class="h">1 in 20</span><p>attempts ends in Gold. It's meant to hurt.</p></div>
+<div class="cell c-white"><span class="m">DEEP END</span><span class="h">58</span><p>students have cleared Applied Gen AI Level 3</p></div>
+<div class="cell c-pink"><span class="m">LEGENDS ONLY</span><span class="h">2</span><p>students have cleared Computational Thinking L2 so far. Just two.</p></div>
+</div>
+<div class="s1cols">
+<div class="panel boards">
+<span class="eyebrow"><span class="jp">番付</span><span class="m">THE LEADERBOARD RIGHT NOW</span></span>
+<h3 class="h">Top of the board so far, by batch</h3>
+<p class="note">Total Miles as of 9 Dec 2026. Standings freeze on 28 Feb 2027, so every one of these spots is still up for grabs.</p>
+<div class="batches">
+<div class="batch"><span class="m bl">2025 BATCH</span>
+<div class="lr first"><span class="h">1</span><span><b>Amogh Kashyap</b><i class="m">Vivekananda Global</i></span><span class="h mi">980</span></div>
+<div class="lr"><span class="h">2</span><span><b>De Gruha Lakshmi Mohana Saatvik Tadikamalla</b><i class="m">Chaitanya</i></span><span class="h mi">976</span></div>
+<div class="lr"><span class="h">3</span><span><b>Paarth Chhattani</b><i class="m">Vivekananda Global</i></span><span class="h mi">917</span></div>
+<span class="m foot">Just 4 Miles separate first and second, for now.</span>
+</div>
+<div class="batch"><span class="m bl">2024 BATCH</span>
+<div class="lr first"><span class="h">1</span><span><b>Guru Mahesh Busani</b><i class="m">NIAT - KKH</i></span><span class="h mi">1,133</span></div>
+<div class="lr"><span class="h">2</span><span><b>Lakshmi Priya Manchala</b><i class="m">NIAT - KKH</i></span><span class="h mi">833</span></div>
+<div class="lr"><span class="h">3</span><span><b>Moola Srikar</b><i class="m">NIAT - KKH</i></span><span class="h mi">800</span></div>
+<span class="m foot">An all-KKH podium so far. Who breaks it?</span>
+</div>
+</div>
+</div>
+<div class="panel league" id="league">
+<span class="eyebrow"><span class="jp">対決</span><span class="m">CAMPUS LEAGUE · SEASON 1</span></span>
+<h3 class="h">Which campus is sending the most flyers?</h3>
+<p class="note">Qualiflyers per campus so far. Every one of them is in the race for Japan.</p>
+<div class="bars">
+<div class="bar"><span class="m">01</span><b>NIAT - KKH</b><i style="background:#BC002D;width:100%"></i><span class="h">56</span></div>
+<div class="bar"><span class="m">02</span><b>Chaitanya University</b><i style="background:#1F3A5F;width:73%"></i><span class="h">41</span></div>
+<div class="bar"><span class="m">03</span><b>NRI Institute of Technology</b><i style="background:#D4A72C;width:34%"></i><span class="h">19</span></div>
+<div class="bar"><span class="m">04</span><b>Vivekananda Global Univ.</b><i style="background:#F7C6D0;width:27%"></i><span class="h">15</span></div>
+<div class="bar"><span class="m">05</span><b>Sanjay Ghodawat University</b><i style="background:#5E7D4E;width:21%"></i><span class="h">12</span></div>
+</div>
+<a href="https://dashboard.grit.niatindia.com/" class="btn btn-navy">Full campus league</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="parents">
+<div class="inner wrap">
+<h2 class="h">For parents: who pays for what</h2>
+<div class="cols">
+<div class="card"><span class="m" style="color:#1F3A5F">NIAT SPONSORS</span><ul><li>Round-trip economy airfare</li><li>Accommodation</li><li>Meals during the trip</li><li>Local transport on the official itinerary</li></ul></div>
+<div class="card"><span class="m" style="color:#BC002D">STUDENT ARRANGES</span><ul><li>Passport</li><li>Visa fees (NIAT supports all documentation)</li><li>Personal expenses</li></ul></div>
+</div>
+</div>
+</section>
+
+<section id="faq" class="faq">
+<div class="inner wrap">
+<div class="side"><span class="jp">よくある質問</span><h2 class="h">Before you fly</h2></div>
+<div class="list">
+<details open><summary class="h">Is the trip fully sponsored?</summary><p>Yes: round-trip economy airfare, accommodation, food and local transport during the official schedule. Passport and visa costs, and personal expenses, are on you.</p></details>
+<details><summary class="h">Do I need a passport?</summary><p>Yes, valid for at least one year at the time of travel. Apply or renew well in advance.</p></details>
+<details><summary class="h">Will NIAT help with the visa?</summary><p>Yes: official invitation and support letters, institutional documents and guidance through the application. You attend any visa interviews yourself, and the embassy makes the final call.</p></details>
+<details><summary class="h">Is my seat confirmed once I'm shortlisted?</summary><p>Only after your visa is approved. Breaking NIAT's code of conduct at any stage can cost you the seat.</p></details>
+<details><summary class="h">When is the final list decided?</summary><p>Leaderboard seats are decided from the Qualiflyers standings as of 28 Feb 2027. Keep competing until then.</p></details>
+</div>
+</div>
+</section>
 </main>
 
-<!-- ============ loader: text first, then the logo, then the window opens ============ -->
-<div id="loader">
-  <div class="g-grain"></div>
-  <div class="ld-lines">
-    <div class="mask"><div class="ln">5,100+ students competed.</div></div>
-    <div class="mask"><div class="ln">150 seats.</div></div>
-    <div class="mask"><div class="ln y">One destination.</div></div>
-  </div>
-  <div id="ld-sun"></div>
-  <div id="ld-logo"><div class="sweep"></div></div>
-  <div class="ld-sub mask"><div class="ln eyebrow">Global Readiness Immersion Trips</div></div>
-  <div class="ld-meta"><span class="g-lockup" id="ld-lockup"></span><span id="ld-pct">00</span></div>
-  <button class="ld-skip" id="ld-skip" type="button">Skip</button>
+<footer>
+<svg class="scape" viewBox="0 0 1440 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="1090" cy="70" r="46" fill="#BC002D"/><path d="M960 120 L1060 40 Q1090 26 1120 40 L1220 120 Z" fill="#2C4A73"/><path d="M1060 40 Q1090 26 1120 40 L1140 58 L1118 54 L1100 64 L1080 54 L1060 62 L1040 56 Z" fill="#FBF6EE"/><path d="M300 120 L310 50 L314 50 L324 120 Z M312 50 L312 30" fill="#2C4A73" stroke="#2C4A73" stroke-width="2"/><polygon points="140,120 200,120 192,104 148,104" fill="#2C4A73"/><polygon points="150,104 190,104 184,92 156,92" fill="#2C4A73"/><polygon points="156,92 184,92 178,82 162,82" fill="#2C4A73"/><rect x="168" y="66" width="4" height="16" fill="#2C4A73"/><path d="M560 84 Q600 78 640 84 L638 90 Q600 85 562 90 Z M572 90 L580 90 L580 120 L572 120 Z M620 90 L628 90 L628 120 L620 120 Z M566 98 L634 98 L634 103 L566 103 Z" fill="#BC002D"/><rect x="0" y="117" width="1440" height="3" fill="#0F2238"/></svg>
+<div class="inner wrap">
+<div class="about"><span class="h">GRIT</span><span>Global Readiness Immersion Trip, by NIAT. Programme subject to institutional policies, travel conditions and operational feasibility. Landmarks shown are illustrative, not the itinerary.</span><a href="mailto:niat.grit@nxtwave.tech" style="text-decoration:none">niat.grit@nxtwave.tech</a></div>
+<div class="links">
+<a href="#ways">Ways to a seat</a><a href="#season1">Season 1 so far</a><a href="https://www.grit.niatindia.com/how-grit-works">Tracks and badges</a><a href="https://www.grit.niatindia.com/how-grit-works">Bonus Miles</a><a href="#ways">Ticket to Finale</a><a href="https://www.grit.niatindia.com/brand-kit">Brand kit</a><a href="https://www.instagram.com/niat.grit/">Instagram</a><a href="https://www.grit.niatindia.com/terms-and-conditions">Terms</a>
 </div>
-<svg id="iris" aria-hidden="true"><path id="iris-fill" fill-rule="evenodd" fill="#D74247"/><path id="iris-rim" fill="none" stroke="#FFFEF7"/></svg>
+</div>
+</footer>
 
-<script type="module" src="js/main.js"></script>
+<script src="js/home.js" defer></script>
 </body>
 </html>
